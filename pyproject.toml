@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pwl-reading-companion"
+version = "0.1.0"
+description = "AI-powered reading companion for Papers We Love repository"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "zbbsdsb", email = "zhaoceaser@gmail.com" }
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+dependencies = [
+  "click>=8.0",
+  "python-dotenv>=1.0",
+]
+keywords = ["papers", "research", "reading", "cli", "ai"]
+
+[project.scripts]
+pwl = "pwl_companion.cli:cli"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
