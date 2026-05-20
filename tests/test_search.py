@@ -62,3 +62,28 @@ class TestSearchEngine:
         results = self.search_engine.search("learning", limit=2)
         
         assert len(results) == 2
+    
+    def test_fuzzy_search(self):
+        # 测试模糊搜索相似拼写
+        results = self.search_engine.fuzzy_search("atention")
+        
+        assert len(results) > 0
+        titles = [r["title"].lower() for r in results]
+        assert "attention is all you need" in [t.lower() for t in titles]
+    
+    def test_fuzzy_search_with_topic(self):
+        results = self.search_engine.fuzzy_search("reltional", topic="databases")
+        
+        assert len(results) > 0
+        for r in results:
+            assert r["topic"] == "databases"
+    
+    def test_fuzzy_search_limit(self):
+        results = self.search_engine.fuzzy_search("learn", limit=3)
+        
+        assert len(results) <= 3
+    
+    def test_fuzzy_search_no_results(self):
+        results = self.search_engine.fuzzy_search("thisisnotgoingtofindanything", cutoff=0.9)
+        
+        assert len(results) == 0

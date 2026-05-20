@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pwl-reading-companion - Social Preview</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            width: 1280px;
+            height: 640px;
+            background: linear-gradient(135deg, #052e16 0%, #064e3b 50%, #022c22 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pattern {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(34, 197, 94, 0.03) 50px, rgba(34, 197, 94, 0.03) 51px),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(34, 197, 94, 0.03) 50px, rgba(34, 197, 94, 0.03) 51px);
+        }
+        
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.25) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .content { position: relative; z-index: 10; text-align: center; max-width: 1000px; }
+        .logo-icon { font-size: 64px; margin-bottom: 20px; }
+        
+        h1 {
+            font-size: 58px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+        
+        .features { display: flex; justify-content: center; gap: 24px; margin-top: 30px; }
+        
+        .feature {
+            background: rgba(34, 197, 94, 0.15);
+            padding: 20px 28px;
+            border-radius: 16px;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            text-align: center;
+            min-width: 160px;
+        }
+        
+        .feature-icon { font-size: 28px; margin-bottom: 8px; }
+        .feature-name { font-size: 16px; color: white; font-weight: 600; }
+        
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            z-index: 10;
+        }
+        
+        .company-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 24px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .company-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .company-text { font-size: 16px; color: white; font-weight: 600; }
+        .github-link { font-size: 16px; color: rgba(255, 255, 255, 0.7); }
+        
+        .badge {
+            background: rgba(34, 197, 94, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <div class="pattern"></div>
+    <div class="glow"></div>
+    
+    <div class="content">
+        <span class="logo-icon">📚</span>
+        <h1>pwl-reading-companion</h1>
+        <p class="subtitle">AI-native reading companion for Papers We Love</p>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-name">Paper Search</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛤️</div>
+                <div class="feature-name">Learning Paths</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📅</div>
+                <div class="feature-name">Paper Club</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-name">Agent Support</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="company-badge">
+            <div class="company-icon">O</div>
+            <span class="company-text">Oasis Company</span>
+        </div>
+        <span class="badge">Python · CLI · Open Source</span>
+        <span class="github-link">github.com/zbbsdsb</span>
+    </div>
+</body>
+</html>

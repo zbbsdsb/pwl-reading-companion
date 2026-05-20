@@ -7,8 +7,11 @@ class ExportManager:
         content = json.dumps(data, ensure_ascii=False, indent=2)
         
         if output_file:
-            with open(output_file, 'w', encoding='utf-8') as f:
-                f.write(content)
+            try:
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    f.write(content)
+            except OSError as e:
+                raise RuntimeError(f"Failed to export JSON to {output_file}: {str(e)}") from e
         
         return content
 
@@ -47,8 +50,11 @@ class ExportManager:
         content = "\n".join(lines)
         
         if output_file:
-            with open(output_file, 'w', encoding='utf-8') as f:
-                f.write(content)
+            try:
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    f.write(content)
+            except OSError as e:
+                raise RuntimeError(f"Failed to export Markdown to {output_file}: {str(e)}") from e
         
         return content
 
@@ -80,8 +86,11 @@ class ExportManager:
         content = "\n".join(lines)
         
         if output_file:
-            with open(output_file, 'w', encoding='utf-8') as f:
-                f.write(content)
+            try:
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    f.write(content)
+            except OSError as e:
+                raise RuntimeError(f"Failed to export reading path to {output_file}: {str(e)}") from e
         
         return content
 
@@ -114,7 +123,10 @@ class ExportManager:
         content = "\n".join(lines)
         
         if output_file:
-            with open(output_file, 'w', encoding='utf-8') as f:
-                f.write(content)
+            try:
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    f.write(content)
+            except OSError as e:
+                raise RuntimeError(f"Failed to export paper club agenda to {output_file}: {str(e)}") from e
         
         return content

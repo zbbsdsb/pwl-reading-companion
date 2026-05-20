@@ -1,4 +1,5 @@
 import re
+import difflib
 from typing import List, Dict, Optional
 
 from .parser import PaperEntry
@@ -84,3 +85,62 @@ class SearchEngine:
                 return self._format_result(paper, 1.0)
         
         return None
+
+    def fuzzy_search(self, query: str, topic: Optional[str] = None, limit: int = 10, cutoff: float = 0.6) -> List[Dict]:
+        """Fuzzy search for papers by title and description"""
+        results = []
+        
+        query_lower = query.lower()
+        
+        for paper in self.papers:
+            if topic and paper.topic.lower() != topic.lower():
+                continue
+            
+            score = self._calculate_fuzzy_score(paper, query_lower, cutoff)
+            if score > 0:
+                results.append({
+                    "paper": paper,
+                    "score": score
+                })
+        
+        results.sort(key=lambda x: x["score"], reverse=True)
+        
+        return [self._format_result(r["paper"], r["score"]) for r in results[:limit]]
+
+    def _calculate_fuzzy_score(self, paper: PaperEntry, query: str, cutoff: float) -> float:
+        """Calculate fuzzy match score"""
+        score = 0.0
+        
+        # Exact match check first
+        if query in paper.title.lower():
+            score += 10.0
+        
+        if paper.description and query in paper.description.lower():
+            score += 5.0
+        
+        # Fuzzy match using difflib
+        title_lower = paper.title.lower()
+        title_ratio = difflib.SequenceMatcher(None, query, title_lower).ratio()
+        if title_ratio >= cutoff:
+            score += title_ratio * 8.0
+        
+        # Check individual words in title
+        title_words = title_lower.split()
+        query_words = query.split()
+        
+        for q_word in query_words:
+            for t_word in title_words:
+                word_ratio = difflib.SequenceMatcher(None, q_word, t_word).ratio()
+                if word_ratio >= cutoff:
+                    score += word_ratio * 2.0
+        
+        # Check topic
+        if query in paper.topic.lower():
+            score += 3.0
+        
+        # Check authors
+        for author in paper.authors:
+            if query in author.lower():
+                score += 2.0
+        
+        return score

@@ -1,0 +1,54 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#f9fafb"/>
+  
+  <!-- Main geometric book structure -->
+  <g transform="translate(256, 256)">
+    <!-- Left page - geometric construction -->
+    <g transform="rotate(-15)">
+      <path d="M -100 0 L -100 -140 L 0 -150 L 0 0 Z" fill="none" stroke="#1e40af" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M -100 -20 L 0 -30" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+      <path d="M -100 -50 L 0 -60" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+      <path d="M -100 -80 L 0 -90" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+      <path d="M -100 -110 L 0 -120" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Right page - geometric construction -->
+    <g transform="rotate(15)">
+      <path d="M 100 0 L 100 -140 L 0 -150 L 0 0 Z" fill="none" stroke="#1e40af" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 100 -20 L 0 -30" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 100 -50 L 0 -60" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 100 -80 L 0 -90" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 100 -110 L 0 -120" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Spine/center line -->
+    <path d="M 0 0 L 0 -150" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Search/searchlight/halo geometric rays -->
+    <g transform="translate(0, -180)">
+      <!-- Main search circle -->
+      <circle cx="0" cy="0" r="25" fill="none" stroke="#06b6d4" stroke-width="3"/>
+      <!-- Search handle -->
+      <path d="M 18 18 L 40 40" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Decorative geometric rays -->
+      <line x1="0" y1="-40" x2="0" y2="-60" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="40" y1="0" x2="60" y2="0" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="28" y1="28" x2="42" y2="42" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="-40" y1="0" x2="-60" y2="0" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="-28" y1="28" x2="-42" y2="42" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="28" y1="-28" x2="42" y2="-42" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="-28" y1="-28" x2="-42" y2="-42" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    </g>
+  </g>
+  
+  <!-- Decorative geometric grid elements (subtle) -->
+  <g opacity="0.1">
+    <line x1="0" y1="128" x2="512" y2="128" stroke="#1e40af" stroke-width="1"/>
+    <line x1="0" y1="256" x2="512" y2="256" stroke="#1e40af" stroke-width="1"/>
+    <line x1="0" y1="384" x2="512" y2="384" stroke="#1e40af" stroke-width="1"/>
+    <line x1="128" y1="0" x2="128" y2="512" stroke="#1e40af" stroke-width="1"/>
+    <line x1="256" y1="0" x2="256" y2="512" stroke="#1e40af" stroke-width="1"/>
+    <line x1="384" y1="0" x2="384" y2="512" stroke="#1e40af" stroke-width="1"/>
+  </g>
+</svg>

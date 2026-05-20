@@ -10,38 +10,51 @@ class Indexer:
     DEFAULT_INDEX_DIR = Path.home() / ".pwl-reading-companion"
     DEFAULT_INDEX_PATH = DEFAULT_INDEX_DIR / "index.json"
 
-    def __init__(self):
+    def __init__(self, index_path: Optional[str] = None):
         self.parser = PaperParser()
         self.index = {}
         self.categories = {}
-        self.index_path = self.DEFAULT_INDEX_PATH
+        if index_path:
+            self.index_path = Path(index_path)
+        else:
+            self.index_path = self.DEFAULT_INDEX_PATH
 
     def _get_index_dir(self) -> Path:
         return self.DEFAULT_INDEX_DIR
 
     def _ensure_index_dir(self):
-        self._get_index_dir().mkdir(parents=True, exist_ok=True)
+        try:
+            self._get_index_dir().mkdir(parents=True, exist_ok=True)
+        except OSError as e:
+            raise RuntimeError(f"Failed to create index directory: {str(e)}") from e
 
     def scan_repo(self, repo_path: str) -> List[PaperEntry]:
         repo = Path(repo_path)
         all_papers = []
 
-        if not repo.exists() or not repo.is_dir():
+        if not repo.exists():
             raise ValueError(f"Repository path does not exist: {repo_path}")
+        if not repo.is_dir():
+            raise ValueError(f"Repository path is not a directory: {repo_path}")
+        if not os.access(repo_path, os.R_OK):
+            raise ValueError(f"Repository path is not readable: {repo_path}")
 
-        for item in repo.iterdir():
-            if item.is_dir() and not item.name.startswith('.'):
-                readme_path = item / "README.md"
-                topic = item.name
+        try:
+            for item in repo.iterdir():
+                if item.is_dir() and not item.name.startswith('.'):
+                    readme_path = item / "README.md"
+                    topic = item.name
 
-                if readme_path.exists():
-                    papers, description = self.parser.parse_readme(str(readme_path), topic)
-                    all_papers.extend(papers)
-                    
-                    if description:
-                        self.categories[topic] = description
-                    elif topic not in self.categories:
-                        self.categories[topic] = f"Papers related to {topic.replace('_', ' ')}"
+                    if readme_path.exists():
+                        papers, description = self.parser.parse_readme(str(readme_path), topic)
+                        all_papers.extend(papers)
+                        
+                        if description:
+                            self.categories[topic] = description
+                        elif topic not in self.categories:
+                            self.categories[topic] = f"Papers related to {topic.replace('_', ' ')}"
+        except OSError as e:
+            raise RuntimeError(f"Error scanning repository: {str(e)}") from e
 
         return all_papers
 
@@ -84,8 +97,11 @@ class Indexer:
         self._ensure_index_dir()
         save_path = Path(path) if path else self.index_path
         
-        with open(save_path, 'w', encoding='utf-8') as f:
-            json.dump(self.index, f, ensure_ascii=False, indent=2)
+        try:
+            with open(save_path, 'w', encoding='utf-8') as f:
+                json.dump(self.index, f, ensure_ascii=False, indent=2)
+        except OSError as e:
+            raise RuntimeError(f"Failed to save index: {str(e)}") from e
 
     def load_index(self, path: Optional[str] = None) -> bool:
         load_path = Path(path) if path else self.index_path
@@ -95,7 +111,9 @@ class Indexer:
                 with open(load_path, 'r', encoding='utf-8') as f:
                     self.index = json.load(f)
                 return True
-            except Exception:
+            except json.JSONDecodeError:
+                return False
+            except OSError:
                 return False
         return False
 

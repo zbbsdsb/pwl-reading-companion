@@ -1,0 +1,110 @@
+<svg viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f9fafb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e5e7eb;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bgGradient)"/>
+  
+  <!-- Decorative geometric grid -->
+  <g opacity="0.08">
+    <line x1="0" y1="160" x2="1280" y2="160" stroke="#1e40af" stroke-width="1"/>
+    <line x1="0" y1="320" x2="1280" y2="320" stroke="#1e40af" stroke-width="1"/>
+    <line x1="0" y1="480" x2="1280" y2="480" stroke="#1e40af" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="640" stroke="#1e40af" stroke-width="1"/>
+    <line x1="640" y1="0" x2="640" y2="640" stroke="#1e40af" stroke-width="1"/>
+    <line x1="960" y1="0" x2="960" y2="640" stroke="#1e40af" stroke-width="1"/>
+  </g>
+  
+  <!-- Main Logo - Left Side -->
+  <g transform="translate(300, 320)">
+    <!-- Left page - geometric construction -->
+    <g transform="rotate(-15)">
+      <path d="M -120 0 L -120 -160 L 0 -170 L 0 0 Z" fill="none" stroke="#1e40af" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M -120 -25 L 0 -35" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M -120 -55 L 0 -65" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M -120 -85 L 0 -95" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M -120 -115 L 0 -125" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    
+    <!-- Right page - geometric construction -->
+    <g transform="rotate(15)">
+      <path d="M 120 0 L 120 -160 L 0 -170 L 0 0 Z" fill="none" stroke="#1e40af" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 120 -25 L 0 -35" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 120 -55 L 0 -65" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 120 -85 L 0 -95" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M 120 -115 L 0 -125" fill="none" stroke="#1e40af" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    
+    <!-- Spine/center line -->
+    <path d="M 0 0 L 0 -170" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+    
+    <!-- Search/searchlight -->
+    <g transform="translate(0, -205)">
+      <circle cx="0" cy="0" r="30" fill="none" stroke="#06b6d4" stroke-width="4"/>
+      <path d="M 22 22 L 48 48" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Decorative rays -->
+      <line x1="0" y1="-50" x2="0" y2="-75" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      <line x1="50" y1="0" x2="75" y2="0" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      <line x1="35" y1="35" x2="52" y2="52" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      <line x1="-50" y1="0" x2="-75" y2="0" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      <line x1="-35" y1="35" x2="-52" y2="52" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      <line x1="35" y1="-35" x2="52" y2="-52" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+      <line x1="-35" y1="-35" x2="-52" y2="-52" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+    </g>
+  </g>
+  
+  <!-- Text Content - Right Side -->
+  <g transform="translate(700, 240)">
+    <!-- Project Name -->
+    <text x="0" y="0" 
+          font-family="'Inter', 'Helvetica Neue', sans-serif" 
+          font-size="56" 
+          font-weight="700" 
+          fill="#1f2937">
+      pwl-reading-companion
+    </text>
+    
+    <!-- Tagline -->
+    <text x="0" y="70" 
+          font-family="'Inter', 'Helvetica Neue', sans-serif" 
+          font-size="24" 
+          font-weight="400" 
+          fill="#6b7280">
+      AI-native reading companion for Papers We Love
+    </text>
+    
+    <!-- Features -->
+    <g transform="translate(0, 120)">
+      <text x="0" y="0" 
+            font-family="'Inter', 'Helvetica Neue', sans-serif" 
+            font-size="18" 
+            font-weight="500" 
+            fill="#374151">
+        • Search classic CS papers
+      </text>
+      <text x="0" y="35" 
+            font-family="'Inter', 'Helvetica Neue', sans-serif" 
+            font-size="18" 
+            font-weight="500" 
+            fill="#374151">
+        • Generate intelligent reading paths
+      </text>
+      <text x="0" y="70" 
+            font-family="'Inter', 'Helvetica Neue', sans-serif" 
+            font-size="18" 
+            font-weight="500" 
+            fill="#374151">
+        • Create paper club discussion materials
+      </text>
+    </g>
+  </g>
+  
+  <!-- Decorative elements -->
+  <circle cx="1100" cy="80" r="30" fill="none" stroke="#1e40af" stroke-width="2" opacity="0.2"/>
+  <circle cx="1150" cy="130" r="15" fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.3"/>
+  <circle cx="100" cy="550" r="40" fill="none" stroke="#3b82f6" stroke-width="1.5" opacity="0.15"/>
+  
+</svg>
